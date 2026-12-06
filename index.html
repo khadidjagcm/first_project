@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modiva Jewelry | Accessories Boutique</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f8f4ed;--beige:#e9dfd0;--brown:#70543f;--dark:#30271f;--muted:#918274}
+body{background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--beige)}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:3px}
+.logo span{color:var(--brown)}
+nav{display:flex;gap:25px}
+nav a{color:var(--dark);text-decoration:none;font-size:13px}
+.cart{background:var(--dark);color:white;border:0;padding:12px 20px;cursor:pointer}
+.hero{min-height:510px;display:flex;align-items:center;padding:70px 9%;background:var(--beige)}
+.hero-content{max-width:520px}
+.hero small{letter-spacing:4px;color:var(--brown)}
+h1{font-family:Georgia,serif;font-size:clamp(45px,7vw,75px);font-weight:400;line-height:1.1;margin:22px 0}
+.hero p{color:#6d5c4e;line-height:1.8}
+.btn{display:inline-block;background:var(--dark);color:white;padding:15px 27px;text-decoration:none;margin-top:25px;border:0;cursor:pointer}
+section{padding:75px 8%}
+.heading{text-align:center;margin-bottom:38px}
+.heading h2{font-family:Georgia,serif;font-size:38px;font-weight:400}
+.heading p{color:var(--muted);margin-top:10px}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.categories button{padding:10px 20px;border:1px solid var(--beige);background:transparent;color:var(--dark);cursor:pointer}
+.categories button.active,.categories button:hover{background:var(--dark);color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;padding-bottom:18px}
+.product img{width:100%;height:240px;object-fit:cover}
+.product-info{padding:15px}
+.product h3{font-family:Georgia,serif;font-size:19px;font-weight:400}
+.product p{color:var(--muted);font-size:13px;margin:8px 0}
+.price{font-weight:bold;color:var(--brown)}
+.add{width:100%;padding:11px;margin-top:12px;border:1px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer}
+.add:hover{background:var(--brown);color:white}
+.about{background:var(--beige);text-align:center}
+.about p{max-width:620px;margin:20px auto;color:#6d5c4e;line-height:1.9}
+.contact{text-align:center}
+footer{background:var(--dark);color:#eee0cf;padding:30px;text-align:center;font-size:13px}
+#cartPanel{display:none;position:fixed;right:0;top:0;height:100%;width:min(380px,100%);background:white;z-index:10;padding:25px;box-shadow:0 0 20px #0003;overflow:auto}
+#cartPanel h2{font-family:Georgia,serif;margin-bottom:20px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+.cart-row{padding:15px 0;border-bottom:1px solid var(--beige)}
+.cart-row button{margin:5px;padding:3px 8px}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
+@media(max-width:550px){header{flex-wrap:wrap;gap:15px}nav{order:3;width:100%;justify-content:center}.hero{min-height:400px;padding:50px 7%}.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:160px}section{padding:55px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MODIVA <span>JEWELRY.</span></div>
+  <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="cart" onclick="openCart()">Bag (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <small>THE MODIVA COLLECTION</small>
+    <h1>Elegance in every detail.</h1>
+    <p>Discover your next favorite accessory. Little details, timeless beauty, and a style that tells your story.</p>
+    <a class="btn" href="#shop">SHOP COLLECTION</a>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="heading"><h2>Our Collection</h2><p>Find the perfect detail for your everyday look.</p></div>
+  <div class="categories">
+    <button class="active" onclick="filter('All',this)">All</button>
+    <button onclick="filter('Necklaces',this)">Necklaces</button>
+    <button onclick="filter('Earrings',this)">Earrings</button>
+    <button onclick="filter('Bracelets',this)">Bracelets</button>
+    <button onclick="filter('Rings',this)">Rings</button>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="heading"><h2>Our Story</h2></div>
+  <p>Welcome to Modiva Jewelry, where every detail makes a difference. We believe accessories are more than just details — they are an expression of your personality, confidence, and unique style.</p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="heading"><h2>Let's Stay Connected</h2><p>Have a question about an item? We'd love to hear from you.</p><a class="btn" href="mailto:your@email.com">CONTACT US</a></div>
+</section>
+
+<footer>MODIVA JEWELRY · Your Style, Your Story.<br><br>© 2026 Modiva Jewelry. All rights reserved.</footer>
+
+<div id="cartPanel">
+  <button class="close" onclick="closeCart()">×</button>
+  <h2>Your Shopping Bag</h2>
+  <div id="cartItems"></div>
+  <h3 id="total">Total: 0 DZD</h3>
+  <button class="btn" onclick="checkout()">ORDER NOW</button>
+</div>
+
+<script>
+// EDIT THESE SAMPLE PRODUCTS: change name, category, price and image.
+const products = [
+  {name:"Golden Necklace",category:"Necklaces",price:2500,image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"},
+  {name:"Elegant Earrings",category:"Earrings",price:1800,image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"},
+  {name:"Classic Bracelet",category:"Bracelets",price:2000,image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"},
+  {name:"Minimal Ring",category:"Rings",price:1500,image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"}
+];
+let cart = [];
+
+function display(items){
+  document.getElementById("products").innerHTML = items.map((p,i)=>`
+    <div class="product">
+      <img src="${p.image}" alt="${p.name}">
+      <div class="product-info">
+        <h3>${p.name}</h3><p>${p.category}</p>
+        <div class="price">${p.price.toLocaleString()} DZD</div>
+        <button class="add" onclick="addCart('${p.name}')">ADD TO BAG +</button>
+      </div>
+    </div>`).join("");
+}
+function filter(category,button){
+  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  display(category==="All"?products:products.filter(p=>p.category===category));
+}
+function addCart(name){
+  const p=products.find(x=>x.name===name);
+  const item=cart.find(x=>x.name===name);
+  if(item)item.qty++;else cart.push({...p,qty:1});
+  updateCart();
+}
+function updateCart(){
+  document.getElementById("count").innerText=cart.reduce((s,p)=>s+p.qty,0);
+  document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
+    <div class="cart-row"><strong>${p.name}</strong><br>${p.price.toLocaleString()} DZD
+    <button onclick="changeQty(${i},-1)">−</button>${p.qty}<button onclick="changeQty(${i},1)">+</button></div>`).join(""):"Your bag is empty.";
+  const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+  document.getElementById("total").innerText="Total: "+total.toLocaleString()+" DZD";
+}
+function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
+function openCart(){document.getElementById("cartPanel").style.display="block"}
+function closeCart(){document.getElementById("cartPanel").style.display="none"}
+function checkout(){
+  if(!cart.length){alert("Your bag is empty!");return}
+  alert("The shop owner still needs to add a business WhatsApp number before orders can be sent.");
+}
+display(products);
+</script>
+</body>
+</html>
